@@ -55,8 +55,5 @@ using System.Runtime.CompilerServices;
 //
 
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyDelaySign(false)]
-[assembly: AssemblyKeyFile(@"..\..\strongname.snk")]
-[assembly: AssemblyKeyName("")]
 
 

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CUP_Core.csproj" />
+  <Project Path="CUP_Runtime/CUP.csproj" />
+</Solution>

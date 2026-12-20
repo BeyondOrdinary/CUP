@@ -1,250 +1,52 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <ProjectType>Local</ProjectType>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{168EE32C-64FB-49A9-B664-51182FD55DBD}</ProjectGuid>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ApplicationIcon>App.ico</ApplicationIcon>
-    <AssemblyKeyContainerName>
-    </AssemblyKeyContainerName>
-    <AssemblyName>cupgen</AssemblyName>
-    <AssemblyOriginatorKeyFile>
-    </AssemblyOriginatorKeyFile>
-    <DefaultClientScript>JScript</DefaultClientScript>
-    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
-    <DefaultTargetSchema>IE50</DefaultTargetSchema>
-    <DelaySign>false</DelaySign>
     <OutputType>Exe</OutputType>
-    <RootNamespace>CUP</RootNamespace>
-    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
-    <StartupObject>
-    </StartupObject>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
-    <OldToolsVersion>3.5</OldToolsVersion>
-    <IsWebBootstrapper>true</IsWebBootstrapper>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <PublishUrl>http://localhost/cupgen/</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Web</InstallFrom>
-    <UpdateEnabled>true</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
-    <TargetFrameworkProfile />
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>cupgen</AssemblyName>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <DocumentationFile>
-    </DocumentationFile>
-    <DebugSymbols>true</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
-    <Optimize>false</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <WarningLevel>4</WarningLevel>
-    <DebugType>full</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <OutputPath>bin\Release\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>TRACE</DefineConstants>
-    <DocumentationFile>CUP_core.xml</DocumentationFile>
-    <DebugSymbols>false</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
-    <Optimize>true</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <WarningLevel>4</WarningLevel>
-    <DebugType>none</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-    <PlatformTarget>x86</PlatformTarget>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="System">
-      <Name>System</Name>
-    </Reference>
-    <Reference Include="System.Data">
-      <Name>System.Data</Name>
-    </Reference>
-    <Reference Include="System.Xml">
-      <Name>System.XML</Name>
-    </Reference>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Main.cs" />
+    <Compile Include="SupportClass.cs" />
+    <Compile Include="action_part.cs" />
+    <Compile Include="action_production.cs" />
+    <Compile Include="assoc.cs" />
+    <Compile Include="emit.cs" />
+    <Compile Include="internal_error.cs" />
+    <Compile Include="lalr_item.cs" />
+    <Compile Include="lalr_item_set.cs" />
+    <Compile Include="lalr_state.cs" />
+    <Compile Include="lalr_transition.cs" />
+    <Compile Include="lexer.cs" />
+    <Compile Include="lr_item_core.cs" />
+    <Compile Include="non_terminal.cs" />
+    <Compile Include="nonassoc_action.cs" />
+    <Compile Include="parse_action.cs" />
+    <Compile Include="parse_action_row.cs" />
+    <Compile Include="parse_action_table.cs" />
+    <Compile Include="parse_reduce_row.cs" />
+    <Compile Include="parse_reduce_table.cs" />
+    <Compile Include="parser.cs" />
+    <Compile Include="production.cs" />
+    <Compile Include="production_part.cs" />
+    <Compile Include="reduce_action.cs" />
+    <Compile Include="shift_action.cs" />
+    <Compile Include="sym.cs" />
+    <Compile Include="symbol.cs" />
+    <Compile Include="symbol_part.cs" />
+    <Compile Include="symbol_set.cs" />
+    <Compile Include="terminal.cs" />
+    <Compile Include="terminal_set.cs" />
+    <Compile Include="version.cs" />
+    <Compile Include="OrderedTable.cs" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="action_part.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="action_production.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="AssemblyInfo.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="assoc.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="emit.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="internal_error.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lalr_item.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lalr_item_set.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lalr_state.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lalr_transition.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lexer.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="lr_item_core.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Main.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="nonassoc_action.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="non_terminal.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parser.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parse_action.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parse_action_row.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parse_action_table.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parse_reduce_row.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="parse_reduce_table.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="production.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="production_part.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="reduce_action.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="shift_action.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="SupportClass.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="sym.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="symbol.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="symbol_part.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="symbol_set.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="terminal.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="terminal_set.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="version.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Content Include="App.ico" />
+    <ProjectReference Include="CUP_Runtime/CUP.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="CUP_Runtime\CUP.csproj">
-      <Project>{D53CD222-CB35-406B-9C80-9324D969CA61}</Project>
-      <Name>CUP</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
-  </ItemGroup>
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-    <PostBuildEvent>
-    </PostBuildEvent>
-  </PropertyGroup>
+
 </Project>

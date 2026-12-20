@@ -90,7 +90,7 @@ namespace CUP
 		/// they match one of the keywords.  The string of the name is the key here,
 		/// which indexes Integer objects holding the symbol number. 
 		/// </summary>
-		protected internal static System.Collections.Hashtable keywords = new System.Collections.Hashtable(23);
+		protected internal static OrderedTable keywords = new OrderedTable(23);
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
 		
@@ -100,7 +100,7 @@ namespace CUP
 		/// appropriate char (currently Character objects have a bug which precludes
 		/// their use in tables).
 		/// </summary>
-		protected internal static System.Collections.Hashtable char_symbols = new System.Collections.Hashtable(11);
+		protected internal static OrderedTable char_symbols = new OrderedTable(11);
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
 		

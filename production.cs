@@ -214,7 +214,7 @@ namespace CUP
 		/// <summary>Table of all productions.  Elements are stored using their index as 
 		/// the key.
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all = new OrderedTable();
 		
 		/// <summary>Access to all productions. 
 		/// </summary>

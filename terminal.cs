@@ -81,7 +81,7 @@ namespace CUP
 		/// <summary>Table of all terminals.  Elements are stored using name strings as 
 		/// the key 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all = new OrderedTable();
 		
 		/// <summary>Access to all terminals. 
 		/// </summary>
@@ -105,7 +105,7 @@ namespace CUP
 		
 		/// <summary>Table of all terminals indexed by their index number. 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all_by_index = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all_by_index = new OrderedTable();
 		
 		/// <summary>Lookup a terminal by index. 
 		/// </summary>

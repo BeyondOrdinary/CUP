@@ -17,7 +17,7 @@ namespace CUP
 	{
 		private void  InitBlock()
 		{
-			_all = new System.Collections.Hashtable(11);
+			_all = new OrderedTable(11);
 		}
 		
 		/*-----------------------------------------------------------*/
@@ -40,7 +40,7 @@ namespace CUP
 		{
 			InitBlock();
 			not_null(other);
-			_all = (System.Collections.Hashtable) other._all.Clone();
+			_all = (OrderedTable) other._all.Clone();
 		}
 		
 		/*-----------------------------------------------------------*/
@@ -50,7 +50,7 @@ namespace CUP
 		/// <summary>A hash table to hold the set. Symbols are keyed using their name string. 
 		/// </summary>
 		//UPGRADE_NOTE: The initialization of  '_all' was moved to method 'InitBlock'. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1005"'
-		protected internal System.Collections.Hashtable _all;
+		protected internal OrderedTable _all;
 		
 		/// <summary>Access to all elements of the set. 
 		/// </summary>

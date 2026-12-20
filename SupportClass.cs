@@ -8,7 +8,7 @@ public class SupportClass
 	}
 
 	/*******************************/
-	public static object PutElement(System.Collections.Hashtable hashTable, object key, object newValue)
+	public static object PutElement(OrderedTable hashTable, object key, object newValue)
 	{
 		System.Object element = hashTable[key];
 		hashTable[key] = newValue;

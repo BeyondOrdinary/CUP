@@ -171,8 +171,8 @@ namespace CUP
 		{
 			rhs_parts = new production_part[MAX_RHS];
 			multipart_name = new string("".ToCharArray());
-			symbols = new System.Collections.Hashtable();
-			non_terms = new System.Collections.Hashtable();
+			symbols = new OrderedTable();
+			non_terms = new OrderedTable();
 			_cur_side = assoc.no_prec;
 		}
 		
@@ -241,12 +241,12 @@ namespace CUP
 		/// <summary>table of declared symbols -- contains production parts indexed by name 
 		/// </summary>
 		//UPGRADE_NOTE: The initialization of  'symbols' was moved to method 'InitBlock'. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1005"'
-		protected System.Collections.Hashtable symbols;
+		protected OrderedTable symbols;
 		
 		/// <summary>table of just non terminals -- contains non_terminals indexed by name 
 		/// </summary>
 		//UPGRADE_NOTE: The initialization of  'non_terms' was moved to method 'InitBlock'. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1005"'
-		protected System.Collections.Hashtable non_terms;
+		protected OrderedTable non_terms;
 		
 		/// <summary>declared start non_terminal 
 		/// </summary>

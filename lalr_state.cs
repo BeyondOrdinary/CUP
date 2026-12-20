@@ -88,7 +88,7 @@ namespace CUP
 		
 		/// <summary>Collection of all states. 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all = new OrderedTable();
 		
 		/// <summary>Collection of all states. 
 		/// </summary>
@@ -112,7 +112,7 @@ namespace CUP
 		/// unclosed, set of items -- which uniquely define the state).  This table 
 		/// stores state objects using (a copy of) their kernel item sets as keys. 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all_kernels = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all_kernels = new OrderedTable();
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
 		

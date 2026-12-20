@@ -18,7 +18,7 @@ namespace CUP
 	{
 		private void  InitBlock()
 		{
-			_productions = new System.Collections.Hashtable(11);
+			_productions = new OrderedTable(11);
 			_first_set = new terminal_set();
 		}
 		
@@ -68,7 +68,7 @@ namespace CUP
 		/// <summary>Table of all non-terminals -- elements are stored using name strings 
 		/// as the key 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all = new OrderedTable();
 		
 		/// <summary>Access to all non-terminals. 
 		/// </summary>
@@ -91,7 +91,7 @@ namespace CUP
 		
 		/// <summary>Table of all non terminals indexed by their index number. 
 		/// </summary>
-		protected internal static System.Collections.Hashtable _all_by_index = new System.Collections.Hashtable();
+		protected internal static OrderedTable _all_by_index = new OrderedTable();
 		
 		/// <summary>Lookup a non terminal by index. 
 		/// </summary>
@@ -257,7 +257,7 @@ namespace CUP
 		/// <summary>Table of all productions with this non terminal on the LHS. 
 		/// </summary>
 		//UPGRADE_NOTE: The initialization of  '_productions' was moved to method 'InitBlock'. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1005"'
-		protected internal System.Collections.Hashtable _productions;
+		protected internal OrderedTable _productions;
 		
 		/// <summary>Access to productions with this non terminal on the LHS. 
 		/// </summary>
