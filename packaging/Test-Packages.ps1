@@ -12,12 +12,28 @@ $feedPath = (Resolve-Path -LiteralPath $Feed).Path
 function Test-PackageContents([string] $Id, [string[]] $Files) {
     $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $feedPath "$Id.$version.nupkg"))
     try {
-        foreach ($file in $Files + @("$Id.nuspec", 'README.md', 'LICENSE-REVIEW.txt',
-                                      'THIRD-PARTY-NOTICES.txt', 'notices/LICENSE', 'notices/license.txt')) {
+        foreach ($file in $Files + @("$Id.nuspec", 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.txt')) {
             $entry = $archive.GetEntry($file)
             if (!$entry -or !$entry.Length) { throw "$Id missing $file" }
         }
-        $unexpected = $archive.Entries.FullName | Where-Object { $_ -match '\.(snk|cs|csproj)$' }
+        $manifest = [xml]::new()
+        $stream = $archive.GetEntry("$Id.nuspec").Open()
+        try { $manifest.Load($stream) }
+        finally { $stream.Dispose() }
+        $license = $manifest.package.metadata.license
+        if ($license.type -cne 'expression' -or $license.InnerText -cne 'GPL-2.0-only') {
+            throw "$Id must declare GPL-2.0-only"
+        }
+        $stream = $archive.GetEntry('LICENSE').Open()
+        try {
+            if ((Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash "$root/LICENSE").Hash) {
+                throw "$Id must contain the repository LICENSE"
+            }
+        }
+        finally { $stream.Dispose() }
+        $unexpected = $archive.Entries.FullName | Where-Object {
+            $_ -match '\.(snk|cs|csproj)$|(^|/)license(-review)?\.txt$'
+        }
         if ($unexpected) { throw "Unexpected content in $Id ($unexpected)" }
         Write-Output "Checked $Id $version"
     }

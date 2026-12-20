@@ -12,14 +12,12 @@
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageTags>cup;lalr;parser;grammar;csharp</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageLicenseFile>LICENSE-REVIEW.txt</PackageLicenseFile>
-    <PackageReleaseNotes>Local .NET 10 preview. Distribution pending license review.</PackageReleaseNotes>
+    <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
+    <PackageReleaseNotes>.NET 10 preview with deterministic parser generation, UTF-8 grammar support and safer output handling.</PackageReleaseNotes>
     <PackageOutputPath>$(MSBuildThisFileDirectory)../artifacts/packages</PackageOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)../README.md;$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.txt;$(MSBuildThisFileDirectory)LICENSE-REVIEW.txt"
+    <None Include="$(MSBuildThisFileDirectory)../README.md;$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.txt;$(MSBuildThisFileDirectory)../LICENSE"
           Pack="true" PackagePath="/" />
-    <None Include="$(MSBuildThisFileDirectory)../LICENSE;$(MSBuildThisFileDirectory)../license.txt"
-          Pack="true" PackagePath="notices/" />
   </ItemGroup>
 </Project>

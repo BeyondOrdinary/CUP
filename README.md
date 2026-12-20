@@ -2,7 +2,11 @@
 
 CUP.NET generates a C# LALR parser and a symbol class from a UTF-8 `.cup` grammar. Your application supplies a `CUP.runtime.Scanner` and references the runtime. You can check the generated source into your application and build without installing the generator.
 
-**Local preview only.** Publication is on hold while the rights holder reconciles the GPLv2 text in `LICENSE` with the July 2003 EULA in `license.txt`. Both packages include those files and `THIRD-PARTY-NOTICES.txt`. See `packaging/RELEASE.md` for the outstanding decisions.
+## License
+
+CUP.NET, including the generator and runtime, is licensed under the GNU General Public License version 2 only (`GPL-2.0-only`). Both NuGet packages include the full text in `LICENSE` and the [Java CUP](https://www.cs.princeton.edu/~appel/modern/java/CUP/) attribution and terms in `THIRD-PARTY-NOTICES.txt`.
+
+For the matching source, use the repository commit recorded in each package's `.nuspec`. See `packaging/RELEASE.md` for the release checklist.
 
 ## Build and verify
 
