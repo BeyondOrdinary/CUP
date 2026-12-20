@@ -64,6 +64,6 @@ namespace CUP
 		
 		/// <summary>The command name normally used to invoke this program 
 		/// </summary>
-		public const string program_name = "java_cup";
+		public const string program_name = "cupgen";
 	}
 }

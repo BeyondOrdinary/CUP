@@ -1,14 +1,16 @@
 namespace CUP
 {
 	using System;
+	using System.IO;
+	using System.Text;
 	
 	/// <summary>This class serves as the main driver for the JavaCup system.
 	/// It accepts user options and coordinates overall control flow.
 	/// The main flow of control includes the following activities: 
 	/// <ul>
 	/// <li> Parse user supplied arguments and options.
-	/// <li> Open output files.
-	/// <li> Parse the specification from standard input.
+	/// <li> Open the grammar file.
+	/// <li> Parse the specification from the input file.
 	/// <li> Check for unused terminals, non-terminals, and productions.
 	/// <li> Build the state machine, tables, etc.
 	/// <li> Output the generated code.
@@ -17,7 +19,11 @@ namespace CUP
 	/// </ul>
 	/// *
 	/// Options to the main program include: <dl>
-	/// <dt> -namespace name  
+	/// <dt> -destdir directory
+	/// <dd> write both classes in the given directory
+	/// <dt> -force
+	/// <dd> permit replacing existing parser.cs and sym.cs
+	/// <dt> -namespace name
 	/// <dd> specify namespace generated classes go in [default none]
 	/// <dt> -parser name   
 	/// <dd> specify parser class name [default "parser"]
@@ -183,7 +189,7 @@ namespace CUP
 		/// 
 		/// </param>
 		[STAThread]
-		public static void  Main(string[] argv)
+		public static int Main(string[] argv)
 		{
 			try 
 			{
@@ -194,26 +200,18 @@ namespace CUP
 				/* process user options and arguments */
 				parse_args(argv);
 			
-				if(input_file == null) 
-				{
-					Console.WriteLine("ParserGenerator only accepts file input.");
-					System.Environment.Exit(-1);
-				}
+				if (inputPath == null)
+					usage("A grammar filename is required.");
 
-				lexer.SetStream(input_file);
-
-				/* frankf 6/18/96
-				hackish, yes, but works */
+				using var input = File.OpenRead(inputPath);
+				lexer.SetStream(input);
 				emit.set_lr_values(lr_values);
-				/* open output files */
-				if (print_progress)
-					System.Console.Error.WriteLine("Opening files...");
-		
+
 				prelim_end = (System.DateTime.Now.Ticks - 621355968000000000) / 10000;
 			
 				/* parse spec into internal data structures */
 				if (print_progress)
-					System.Console.Error.WriteLine("Parsing specification from standard input...");
+					Console.Error.WriteLine($"Parsing {inputPath}...");
 				parse_grammar_spec();
 			
 				parse_end = (System.DateTime.Now.Ticks - 621355968000000000) / 10000;
@@ -246,7 +244,6 @@ namespace CUP
 						// everything's okay, emit parser.
 						if (print_progress)
 							System.Console.Error.WriteLine("Writing parser...");
-						open_files();
 						emit_parser();
 						did_output = true;
 					}
@@ -264,24 +261,23 @@ namespace CUP
 			
 				dump_end = (System.DateTime.Now.Ticks - 621355968000000000) / 10000;
 			
-				/* close input/output files */
-				if (print_progress)
-					System.Console.Error.WriteLine("Closing files...");
-				close_files();
-			
 				/* produce a summary if desired */
 				if (!no_summary)
 					emit_summary(did_output);
 			
-				/* If there were errors during the run,
-				* exit with non-zero status (makefile-friendliness). --CSA */
-				if (lexer.error_count != 0)
-					System.Environment.Exit(100);
+				return did_output && lexer.error_count == 0 ? 0 : 100;
 			}
-			catch(Exception ex)
+			catch (DecoderFallbackException ex)
 			{
-				Console.WriteLine("Exception: {0}", ex);
-				Console.WriteLine(ex.StackTrace);
+				Console.Error.WriteLine($"cupgen: Invalid UTF-8 in '{inputPath}': {ex.Message}");
+				return 1;
+			}
+			catch (Exception ex)
+			{
+				Console.Error.WriteLine($"cupgen: {ex.Message}");
+				if (opt_do_debug)
+					Console.Error.WriteLine(ex);
+				return 1;
 			}
 		}
 		
@@ -298,7 +294,27 @@ namespace CUP
 			System.Console.Error.WriteLine();
 			System.Console.Error.WriteLine(message);
 			System.Console.Error.WriteLine();
-			System.Console.Error.WriteLine("Usage: " + version.program_name + " [options] [filename]\n" + "  and expects a specification file on standard input if no filename is given.\n" + "  Legal options include:\n" + "    -namespace name  specify namespace generated classes go in [default none]\n" + "    -parser name   specify parser class name [default \"parser\"]\n" + "    -symbols name  specify name for symbol constant class [default \"sym\"]\n" + "    -interface     put symbols in an interface, rather than a class\n" + "    -nonterms      put non terminals in symbol constant class\n" + "    -expect #      number of conflicts expected/allowed [default 0]\n" + "    -compact_red   compact tables by defaulting to most frequent reduce\n" + "    -nowarn        don't warn about useless productions, etc.\n" + "    -nosummary     don't print the usual summary of parse states, etc.\n" + "    -nopositions   don't propagate the left and right token position values\n" + "    -noscanner     don't refer to CUP.runtime.Scanner\n" + "    -progress      print messages to indicate progress of the system\n" + "    -time          print time usage summary\n" + "    -dump_grammar  produce a human readable dump of the symbols and grammar\n" + "    -dump_states   produce a dump of parse state machine\n" + "    -dump_tables   produce a dump of the parse tables\n" + "    -dump          produce a dump of all of the above\n" + "    -version       print the version information for CUP and exit\n");
+			Console.Error.WriteLine("""
+				Usage: cupgen [options] filename
+				  -destdir dir   create and write to this directory (default current directory)
+				  -force         allow replacement of existing parser.cs and sym.cs
+				  -namespace n   namespace for generated classes
+				  -parser name   parser class (default parser)
+				  -symbols name  symbol class (default sym)
+				  -interface     put symbols in an interface
+				  -nonterms      include nonterminals in the symbol class
+				  -expect #      conflicts allowed (default 0)
+				  -compact_red   compact tables using the most frequent reduction
+				  -nowarn        suppress warnings
+				  -nosummary     suppress the summary
+				  -nopositions   omit token positions
+				  -noscanner     omit scanner references
+				  -progress      print progress
+				  -time          print timings
+				  -dump_grammar, -dump_states, -dump_tables, -dump
+				  -debug         trace parsing
+				  -version       print the CUP version and exit
+				""");
 			System.Environment.Exit(1);
 		}
 		
@@ -319,7 +335,15 @@ namespace CUP
 			 for (i = 0; i < len; i++)
 			{
 				/* try to get the various options */
-				if (argv[i].Equals("-namespace"))
+				if (argv[i] == "-destdir")
+				{
+					if (++i >= len || string.IsNullOrWhiteSpace(argv[i]) || argv[i].StartsWith("-"))
+						usage("-destdir requires an output directory");
+					outputDirectory = argv[i];
+				}
+				else if (argv[i] == "-force")
+					force = true;
+				else if (argv[i].Equals("-namespace"))
 				{
 					/* must have an arg */
 					if (++i >= len || argv[i].StartsWith("-") || argv[i].EndsWith(".cup"))
@@ -394,20 +418,12 @@ namespace CUP
 					suppress_scanner = true;
 				else if (argv[i].Equals("-version"))
 				{
-					System.Console.Out.WriteLine(version.title_str);
-					System.Environment.Exit(1);
+					Console.WriteLine(version.title_str);
+					Environment.Exit(0);
 				}
 				else if (!argv[i].StartsWith("-") && i == len - 1)
 				{
-					/* use input from file. */
-					try
-					{
-						input_file = new System.IO.BufferedStream(new System.IO.FileStream(argv[i], System.IO.FileMode.Open, System.IO.FileAccess.Read));
-					}
-					catch (System.IO.FileNotFoundException)
-					{
-						usage("Unable to open \"" + argv[i] + "\" for input");
-					}
+					inputPath = argv[i];
 				}
 				else
 				{
@@ -422,73 +438,11 @@ namespace CUP
 		/* Files */
 		/*-------*/
 		
-		/// <summary>Input file.  This is a buffered version of System.in. 
-		/// </summary>
-		protected internal static System.IO.Stream       input_file;
-		
-		/// <summary>Output file for the parser class. 
-		/// </summary>
-		protected internal static System.IO.StreamWriter parser_class_file;
-		
-		/// <summary>Output file for the symbol constant class. 
-		/// </summary>
-		protected internal static System.IO.StreamWriter symbol_class_file;
-		
-		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
-		
-		/// <summary>Open various files used by the system. 
-		/// </summary>
-		protected internal static void  open_files()
-		{
-			System.IO.FileInfo fil;
-			System.String out_name;
-			
-			/* open each of the output files */
-			
-			/* parser class */
-			out_name = emit.parser_class_name + ".cs";
-			fil = new System.IO.FileInfo(out_name);
-			try
-			{
-				parser_class_file = new System.IO.StreamWriter(new System.IO.BufferedStream(new System.IO.FileStream(fil.FullName, System.IO.FileMode.Create), 4096));
-			}
-			catch (System.Exception)
-			{
-				System.Console.Error.WriteLine("Can't open \"" + out_name + "\" for output");
-				System.Environment.Exit(3);
-			}
-			
-			/* symbol constants class */
-			out_name = emit.symbol_const_class_name + ".cs";
-			fil = new System.IO.FileInfo(out_name);
-			try
-			{
-				symbol_class_file = new System.IO.StreamWriter(new System.IO.BufferedStream(new System.IO.FileStream(fil.FullName, System.IO.FileMode.Create), 4096));
-			}
-			catch (System.Exception)
-			{
-				System.Console.Error.WriteLine("Can't open \"" + out_name + "\" for output");
-				System.Environment.Exit(4);
-			}
-		}
-		
-		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
-		
-		/// <summary>Close various files used by the system. 
-		/// </summary>
-		protected internal static void  close_files()
-		{
-			if (input_file != null)
-				input_file.Close();
-			if (parser_class_file != null)
-				parser_class_file.Close();
-			if (symbol_class_file != null)
-				symbol_class_file.Close();
-		}
-		
-		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
-		
-		/// <summary>Parse the grammar specification from standard input.  This produces
+		private static string inputPath;
+		private static string outputDirectory = ".";
+		private static bool force;
+
+		/// <summary>Parse the grammar specification from the input file.  This produces
 		/// sets of terminal, non-terminals, and productions which can be accessed
 		/// via static variables of the respective classes, as well as the setting
 		/// of various variables (mostly in the emit class) for small user supplied
@@ -496,26 +450,11 @@ namespace CUP
 		/// </summary>
 		protected internal static void  parse_grammar_spec()
 		{
-			parser parser_obj;
-			
-			/* create a parser and parse with it */
-			parser_obj = new parser();
-			try
-			{
-				if (opt_do_debug)
-					parser_obj.debug_parse();
-				else
-					parser_obj.parse();
-			}
-			catch (System.Exception e)
-			{
-				/* something threw an exception.  catch it and emit a message so we 
-				have a line number to work with, then re-throw it */
-				lexer.emit_error("Internal error: Unexpected exception");
-				Console.WriteLine("Internal Error: {0}", e.ToString());
-				Console.WriteLine(e.StackTrace);
-				throw e;
-			}
+			var parser_obj = new parser();
+			if (opt_do_debug)
+				parser_obj.debug_parse();
+			else
+				parser_obj.parse();
 		}
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
@@ -663,8 +602,14 @@ namespace CUP
 		/// </summary>
 		protected internal static void  emit_parser()
 		{
-			emit.symbols(symbol_class_file, include_non_terms, sym_interface);
-			emit.parser(parser_class_file, action_table, reduce_table, start_state.index(), emit.start_production, opt_compact_red, suppress_scanner);
+			var outputs = new OutputFiles(outputDirectory, emit.parser_class_name,
+				emit.symbol_const_class_name, inputPath, force);
+			outputs.Write((parserWriter, symbolsWriter) =>
+			{
+				emit.symbols(symbolsWriter, include_non_terms, sym_interface);
+				emit.parser(parserWriter, action_table, reduce_table, start_state.index(),
+					emit.start_production, opt_compact_red, suppress_scanner);
+			});
 		}
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
@@ -712,7 +657,7 @@ namespace CUP
 			
 			/* unused symbols */
 			System.Console.Error.WriteLine("  " + emit.unused_term + " terminal" + plural(emit.unused_term) + " declared but not used.");
-			System.Console.Error.WriteLine("  " + emit.unused_non_term + " non-terminal" + plural(emit.unused_term) + " declared but not used.");
+			System.Console.Error.WriteLine("  " + emit.unused_non_term + " non-terminal" + plural(emit.unused_non_term) + " declared but not used.");
 			
 			/* productions that didn't reduce */
 			System.Console.Error.WriteLine("  " + emit.not_reduced + " production" + plural(emit.not_reduced) + " never reduced.");
@@ -722,7 +667,11 @@ namespace CUP
 			
 			/* code location */
 			if (output_produced)
-				System.Console.Error.WriteLine("  Code written to \"" + emit.parser_class_name + ".cs\", and \"" + emit.symbol_const_class_name + ".cs\".");
+			{
+				var parserFile = Path.Combine(outputDirectory, emit.parser_class_name + ".cs");
+				var symbolsFile = Path.Combine(outputDirectory, emit.symbol_const_class_name + ".cs");
+				Console.Error.WriteLine($"  Code written to '{parserFile}' and '{symbolsFile}'.");
+			}
 			else
 				System.Console.Error.WriteLine("  No code produced.");
 			

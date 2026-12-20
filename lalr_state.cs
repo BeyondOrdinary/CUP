@@ -321,7 +321,7 @@ namespace CUP
 			CUP.runtime.SymbolStack work_stack = new CUP.runtime.SymbolStack();
 			lalr_state st, new_st;
 			symbol_set outgoing;
-			lalr_item itm, new_itm, existing, fix_itm;
+			lalr_item itm, fix_itm;
 			symbol sym, sym2;
 			System.Collections.IEnumerator i, s, fix;
 			
@@ -437,19 +437,11 @@ namespace CUP
 							//UPGRADE_TODO: method 'java.util.Enumeration.nextElement' was converted to ' ' which has a different behavior. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1073_javautilEnumerationnextElement"'
 							fix_itm = (lalr_item) fix.Current;
 							
-							/* look at each propagate link out of that item */
-							 for (int l = 0; l < fix_itm.propagate_items().Count; l++)
-							{
-								/* pull out item linked to in the new state */
-								new_itm = (lalr_item) (fix_itm.propagate_items().Peek(fix_itm.propagate_items().Count - (l + 1)));
-								
-								/* find corresponding item in the existing state */
-								existing = new_st.items().find(new_itm);
-								
-								/* fix up the item so it points to the existing set */
-								if (existing != null)
-									fix_itm.propagate_items()[l] = existing;
-							}
+							// shift() appended one link. Redirect just that link to the
+							// canonical kernel item, preserving earlier closure links.
+							var links = fix_itm.propagate_items();
+							var shifted = (lalr_item)links.Peek();
+							links[links.Count - 1] = new_st.items().find(shifted);
 						}
 					}
 					

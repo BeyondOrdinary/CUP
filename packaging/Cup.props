@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <Version>2.1.0-preview.1</Version>
+    <!-- Keep the existing assembly identity for both projects. -->
+    <AssemblyVersion>2.0.0.1</AssemblyVersion>
+    <Authors>Beyond Ordinary Software Solutions</Authors>
+    <Company>$(Authors)</Company>
+    <Product>CUP.NET</Product>
+    <Copyright>Copyright 2003 Beyond Ordinary. Portions Copyright 1996-1999 by Scott Hudson, Frank Flannery, C. Scott Ananian.</Copyright>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/BeyondOrdinary/CUP</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageTags>cup;lalr;parser;grammar;csharp</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
+    <PackageReleaseNotes>.NET 10 preview with deterministic parser generation, UTF-8 grammar support and safer output handling.</PackageReleaseNotes>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)../artifacts/packages</PackageOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../README.md;$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.txt;$(MSBuildThisFileDirectory)../LICENSE"
+          Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
