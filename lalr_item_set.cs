@@ -74,7 +74,7 @@ namespace CUP
 		
 		/// <summary>Cached hashcode for this set. 
 		/// </summary>
-		protected internal System.Int32 hashcode_cache = int.MinValue;
+		private int? hashcode_cache;
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
 		
@@ -176,7 +176,7 @@ namespace CUP
 			else
 			{
 				/* invalidate cached hashcode */
-				hashcode_cache = int.MinValue;
+				hashcode_cache = null;
 				
 				SupportClass.PutElement(_all, itm, itm);
 				return itm;
@@ -195,7 +195,7 @@ namespace CUP
 			not_null(itm);
 			
 			/* invalidate cached hashcode */
-			hashcode_cache = int.MinValue;
+			hashcode_cache = null;
 			
 			/* remove it from hash table implementing set */
 			_all.Remove(itm);
@@ -244,7 +244,7 @@ namespace CUP
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
 		
-		/// <summary>Remove and return one item from the set (done in hash order). 
+		/// <summary>Remove and return one item from the set (in insertion order).
 		/// </summary>
 		public virtual lalr_item get_one()
 		{
@@ -310,7 +310,7 @@ namespace CUP
 			
 			
 			/* invalidate cached hashcode */
-			hashcode_cache = int.MinValue;
+			hashcode_cache = null;
 			
 			/* each current element needs to be considered */
 			consider = new lalr_item_set(this);
@@ -399,28 +399,16 @@ namespace CUP
 		/// </summary>
 		public override int GetHashCode()
 		{
+			if (hashcode_cache is int cached)
+				return cached;
+
+			// Equality ignores insertion order and lookaheads. Include every item core.
 			int result = 0;
-			System.Collections.IEnumerator e;
-			int cnt;
-			
-			/* only compute a new one if we don't have it cached */
-			if ((object) hashcode_cache == null)
-			{
-				/* hash together codes from at most first 5 elements */
-				//   CSA fix! we'd *like* to hash just a few elements, but
-				//   that means equal sets will have inequal hashcodes, which
-				//   we're not allowed (by contract) to do.  So hash them all.
-				//UPGRADE_TODO: method 'java.util.Enumeration.hasMoreElements' was converted to ' ' which has a different behavior. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1073_javautilEnumerationhasMoreElements"'
-				 for (e = all(), cnt = 0; e.MoveNext(); cnt++)
-				{
-					//UPGRADE_TODO: method 'java.util.Enumeration.nextElement' was converted to ' ' which has a different behavior. 'ms-help://MS.VSCC/commoner/redir/redirect.htm?keyword="jlca1073_javautilEnumerationnextElement"'
-					result ^= ((lalr_item) e.Current).GetHashCode();
-				}
-				
-				hashcode_cache = result;
-			}
-			
-			return hashcode_cache;
+			foreach (lalr_item item in _all.Values)
+				result ^= item.GetHashCode();
+
+			hashcode_cache = result;
+			return result;
 		}
 		
 		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/

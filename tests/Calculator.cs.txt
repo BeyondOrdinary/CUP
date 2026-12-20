@@ -1,0 +1,13 @@
+using System;
+using System.IO;
+using System.Text;
+using simple_calc;
+
+foreach (var (expression, expected) in new[] { ("2+3*4;", 14m), ("-(2+3)*4;", -20m), ("9/2;", 4.5m) })
+{
+    using var stream = new MemoryStream(Encoding.ASCII.GetBytes(expression));
+    var result = new parser(new scanner(stream)).parse();
+    if (!expected.Equals(result.Value))
+        throw new Exception($"{expression} expected {expected}, got {result.Value}");
+}
+Console.WriteLine("Calculator passed");

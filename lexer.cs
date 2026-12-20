@@ -45,7 +45,7 @@ namespace CUP
 	/// </author>
 	public class lexer
 	{
-		private static System.IO.Stream _inStream = null;
+		private static System.IO.TextReader input;
 
 		/*-----------------------------------------------------------*/
 		/*--- Constructor(s) ----------------------------------------*/
@@ -134,7 +134,10 @@ namespace CUP
 		
 		public static void SetStream(System.IO.Stream inStream)
 		{
-			_inStream = inStream;
+			// Accept a UTF-8 BOM, reject malformed input, and leave ownership to the caller.
+			input?.Dispose();
+			input = new System.IO.StreamReader(inStream, new System.Text.UTF8Encoding(true, true),
+				detectEncodingFromByteOrderMarks: false, leaveOpen: true);
 		}
 
 		/*-----------------------------------------------------------*/
@@ -173,76 +176,21 @@ namespace CUP
 			SupportClass.PutElement(char_symbols, '[', sym.LBRACK);
 			SupportClass.PutElement(char_symbols, ']', sym.RBRACK);
 			
-			/* read two characters of lookahead */
-			next_char = _inStream.ReadByte();
-			if (next_char == EOF_CHAR)
-			{
-				next_char2 = EOF_CHAR;
-				next_char3 = EOF_CHAR;
-				next_char4 = EOF_CHAR;
-			}
-			else
-			{
-				next_char2 = _inStream.ReadByte();
-				if (next_char2 == EOF_CHAR)
-				{
-					next_char3 = EOF_CHAR;
-					next_char4 = EOF_CHAR;
-				}
-				else
-				{
-					next_char3 = _inStream.ReadByte();
-					if (next_char3 == EOF_CHAR)
-					{
-						next_char4 = EOF_CHAR;
-					}
-					else
-					{
-						next_char4 = _inStream.ReadByte();
-					}
-				}
-			}
+			next_char = input.Read();
+			next_char2 = input.Read();
+			next_char3 = input.Read();
+			next_char4 = input.Read();
 		}
-		
-		/*. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .*/
-		
-		/// <summary>Advance the scanner one character in the input stream.  This moves
-		/// next_char2 to next_char and then reads a new next_char2.  
-		/// </summary>
+
+		/// <summary>Advance the four-character lookahead. Read returns -1 at EOF.</summary>
 		protected internal static void  advance()
 		{
-			int old_char;
-			
-			old_char = next_char;
+			int old_char = next_char;
 			next_char = next_char2;
-			if (next_char == EOF_CHAR)
-			{
-				next_char2 = EOF_CHAR;
-				next_char3 = EOF_CHAR;
-				next_char4 = EOF_CHAR;
-			}
-			else
-			{
-				next_char2 = next_char3;
-				if (next_char2 == EOF_CHAR)
-				{
-					next_char3 = EOF_CHAR;
-					next_char4 = EOF_CHAR;
-				}
-				else
-				{
-					next_char3 = next_char4;
-					if (next_char3 == EOF_CHAR)
-					{
-						next_char4 = EOF_CHAR;
-					}
-					else
-					{
-						next_char4 = _inStream.ReadByte();
-					}
-				}
-			}
-			
+			next_char2 = next_char3;
+			next_char3 = next_char4;
+			next_char4 = input.Read();
+
 			/* count this */
 			absolute_position++;
 			current_position++;

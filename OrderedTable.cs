@@ -7,13 +7,13 @@ using System.Collections.Generic;
 /// </summary>
 public class OrderedTable
 {
-	private readonly Dictionary<object, object> _items;
+	private readonly OrderedDictionary<object, object> _items;
 
 	public OrderedTable() : this(0) { }
 
-	public OrderedTable(int capacity) { _items = new Dictionary<object, object>(capacity); }
+	public OrderedTable(int capacity) { _items = new OrderedDictionary<object, object>(capacity); }
 
-	private OrderedTable(OrderedTable other) { _items = new Dictionary<object, object>(other._items); }
+	private OrderedTable(OrderedTable other) { _items = new OrderedDictionary<object, object>(other._items); }
 
 	/// <summary>The value, or null when there is none, as a Hashtable gives it.</summary>
 	public object this[object key]

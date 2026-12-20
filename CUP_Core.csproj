@@ -1,16 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="packaging/Cup.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>cupgen</AssemblyName>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <PackageId>BeyondOrdinary.Cup.Generator</PackageId>
+    <Title>CUP.NET parser generator</Title>
+    <Description>Generate LALR parsers and symbol classes in C# from CUP grammars using the cupgen .NET tool.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>cupgen</ToolCommandName>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="AssemblyInfo.cs" />
     <Compile Include="Main.cs" />
+    <Compile Include="OutputFiles.cs" />
     <Compile Include="SupportClass.cs" />
     <Compile Include="action_part.cs" />
     <Compile Include="action_production.cs" />
@@ -46,6 +51,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="CUP.Tests" />
     <ProjectReference Include="CUP_Runtime/CUP.csproj" />
   </ItemGroup>
 
